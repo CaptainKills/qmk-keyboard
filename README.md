@@ -96,8 +96,8 @@ Activated by **holding the Inner Left Thumb (`LAY_ESC`)**.
 ```
 Left Hand                                               Right Hand
 [ KC_1  ] [ KC_2  ] [ KC_3  ] [ KC_4  ] [ KC_5  ]       [ KC_6  ] [ KC_7  ] [ KC_8  ] [ KC_9  ] [ KC_0  ]
-[KC_TRNS] [KC_TRNS] [KC_TRNS] [KC_TRNS] [ KC_NO ]       [KC_LEFT] [KC_DOWN] [ KC_UP ] [KC_RIGHT] [KC_DEL]
-[ KC_NO ] [ KC_NO ] [ KC_NO ] [ KC_NO ] [ KC_NO ]       [ KC_NO ] [ KC_NO ] [ KC_NO ] [ KC_NO ] [ KC_NO ]
+[KC_TRNS] [KC_TRNS] [KC_TRNS] [KC_TRNS] [KC_COLN]       [KC_LEFT] [KC_DOWN] [ KC_UP ] [KC_RIGHT] [KC_BSPC]
+[ KC_NO ] [ KC_NO ] [ KC_NO ] [ KC_NO ] [ KC_NO ]       [KC_MINS] [KC_SLSH] [KC_COMM] [KC_DOT ] [KC_DEL ]
                               [ KC_NO ] [KC_TRNS]       [ LCTL(KC_B)  ] [OSM(MOD_LGUI)]
                                         (Held)          (Tmux Prefix)   (WM Workspaces)
 ```
@@ -108,15 +108,24 @@ Left Hand                                               Right Hand
 - Numbers `KC_1` through `KC_5` on the left hand, and `KC_6` through `KC_0` on the right hand.
 - Hold `LAY_ESC` and tap any digit to input numbers without requiring a separate numeric keypad.
 
-#### 2. Neovim `HJKL` Navigation & Editing
-- Mapped directly to the right hand home row:
+#### 2. Neovim `HJKL` Navigation & Pinky Editing Suite
+- Mapped directly to the right hand home row and pinky column:
   - `H` $\rightarrow$ Left Arrow (`KC_LEFT`)
   - `J` $\rightarrow$ Down Arrow (`KC_DOWN`)
   - `K` $\rightarrow$ Up Arrow (`KC_UP`)
   - `L` $\rightarrow$ Right Arrow (`KC_RIGHT`)
-  - `;` (Pinky) $\rightarrow$ Delete (`KC_DEL`) for quick forward deletion while navigating.
+  - `;` (Home Pinky) $\rightarrow$ Backspace (`KC_BSPC`) for rapid error correction right under the resting finger.
+  - `/` (Bottom Pinky) $\rightarrow$ Delete (`KC_DEL`) for forward deletion directly beneath Backspace.
 
-#### 3. Workspace Switching & Tmux Navigation
+#### 3. General Numeric & IP Punctuation
+Positioned under the right hand and left inner index to enable typing decimals, thousands separators, negative values, dates, time, fractions, and IP addresses without leaving the layer:
+- **Dot (`KC_DOT`)**: Right hand ring finger bottom row (retains the exact physical placement as on `L_KBD`) for decimals, version numbers, and IP octets.
+- **Comma (`KC_COMM`)**: Right hand middle finger bottom row (retains the exact physical placement as on `L_KBD`) for thousands separators and CSVs.
+- **Slash (`KC_SLSH`)**: Right hand index finger bottom row for fractions, division, dates, paths, and CIDR subnet masks (`/24`).
+- **Minus / Hyphen (`KC_MINS`)**: Right hand inner index bottom row for negative values (`-42`), ranges (`10-20`), and dates (`2026-11-17`).
+- **Colon (`KC_COLN`)**: Left hand inner index home row for time (`18:30`), ratios (`16:9`), ports (`:8080`), and IPv6 addresses.
+
+#### 4. Workspace Switching & Tmux Navigation
 - **Tmux Windows (`Ctrl + b`, then `Num`)**:
   - Hold `LAY_ESC` $\rightarrow$ tap **Inner Right Thumb** (`LCTL(KC_B)`) $\rightarrow$ tap number (`1` ... `0`).
   - Sends the standard Tmux prefix `Ctrl + b` without releasing the layer, allowing immediate window selection with the top number row.
@@ -124,16 +133,31 @@ Left Hand                                               Right Hand
   - Hold `LAY_ESC` $\rightarrow$ tap **Outer Right Thumb** (`OSM(MOD_LGUI)`) $\rightarrow$ tap number (`1` ... `0`).
   - One-shot modifier arms `Super` (`LGUI`) with a single tap, applies to the number, and unarms automatically. Perfect for workspace switching in tiling window managers (e.g., Sway, i3, Hyprland).
 
-#### 4. Modifier Chording (`KC_TRNS`)
+#### 5. Modifier Chording (`KC_TRNS`)
 - The left home row mods (`MOD_A`, `MOD_S`, `MOD_D`, `MOD_F`) fall through from `L_KBD` via `KC_TRNS`, enabling seamless two-hand combinations:
   - `Shift + HJKL`: Hold `MOD_D` (Shift) + press arrows for text selection.
   - `Ctrl + HJKL`: Hold `MOD_F` (Ctrl) + press arrows for split/window navigation in Vim or Tmux.
   - `Alt + HJKL`: Hold `MOD_A` (Alt) + press arrows for word-by-word jumping.
   - `Super + HJKL`: Hold `MOD_S` (GUI) + press arrows for window manager focus shifting.
 
-#### 5. Ergonomic Safety Rails (`KC_NO`)
-- All unused positions (bottom row alphas, left inner column, and unused thumbs) are mapped to `KC_NO` (No-Operation).
+#### 6. Ergonomic Safety Rails (`KC_NO`)
+- All unused positions (left bottom row alphas and left outer thumb) are mapped to `KC_NO` (No-Operation).
 - Accidental slips or brushes do not send stray characters or trigger destructive commands in Neovim.
+
+### Keymap Quick Reference
+
+| Hand | Finger | Top Row | Home Row | Bottom Row |
+| :--- | :--- | :--- | :--- | :--- |
+| **Left** | Pinky | `1` (`KC_1`) | *Fallthrough (`KC_TRNS`)* | — |
+| | Ring | `2` (`KC_2`) | *Fallthrough (`KC_TRNS`)* | — |
+| | Middle | `3` (`KC_3`) | *Fallthrough (`KC_TRNS`)* | — |
+| | Index | `4` (`KC_4`) | *Fallthrough (`KC_TRNS`)* | — |
+| | Inner | `5` (`KC_5`) | `:` (`KC_COLN`) | — |
+| **Right** | Inner | `6` (`KC_6`) | Left (`KC_LEFT`) | `-` (`KC_MINS`) |
+| | Index | `7` (`KC_7`) | Down (`KC_DOWN`) | `/` (`KC_SLSH`) |
+| | Middle | `8` (`KC_8`) | Up (`KC_UP`) | `,` (`KC_COMM`) |
+| | Ring | `9` (`KC_9`) | Right (`KC_RIGHT`) | `.` (`KC_DOT`) |
+| | Pinky | `0` (`KC_0`) | Backspace (`KC_BSPC`) | Delete (`KC_DEL`) |
 
 ---
 
@@ -227,6 +251,28 @@ Left Hand                                               Right Hand
 | | Middle | `F8` (`KC_F8`) | *Fallthrough (`KC_TRNS`)* | *Fallthrough (`KC_TRNS`)* |
 | | Ring | `F9` (`KC_F9`) | *Fallthrough (`KC_TRNS`)* | *Fallthrough (`KC_TRNS`)* |
 | | Pinky | `F10` (`KC_F10`) | *Fallthrough (`KC_TRNS`)* | *Fallthrough (`KC_TRNS`)* |
+
+---
+
+## Combos (`combos.def`)
+
+Combos are enabled via `COMBO_ENABLE = yes` and `VPATH += keyboards/gboards` in `rules.mk`, and defined in `combos.def` (included in `keymap.c` via `"g/keymap_combo.h"`). All combos are positioned on the left hand for convenient one-handed execution from `L_KBD`.
+
+```
+Left Hand
+[ KC_Q  ] [ KC_W  ]═[ KC_E  ]═[ KC_R  ] [ KC_T  ]    W+E: Copy (Ctrl+C) | E+R: Paste (Ctrl+V)
+[ MOD_A ] [ MOD_S ]═[ MOD_D ]═[ MOD_F ] [ KC_G  ]    S+D+F: Ctrl+Alt+Delete
+[ KC_Z  ] [ KC_X  ]═[ KC_C  ] [ KC_V  ] [ KC_B  ]    X+C: Print Screen
+```
+
+### Combo Reference
+
+| Name | Key Combination | Physical Keys (Left Hand) | Output Keycode | Action |
+| :--- | :--- | :--- | :--- | :--- |
+| **`COPY`** | `KC_W` + `KC_E` | Top Ring + Middle (`W` + `E`) | `LCTL(KC_C)` | Copy (`Ctrl + C`) |
+| **`PASTE`** | `KC_E` + `KC_R` | Top Middle + Index (`E` + `R`) | `LCTL(KC_V)` | Paste (`Ctrl + V`) |
+| **`CTRL_ALT_DEL`** | `MOD_S` + `MOD_D` + `MOD_F` | Home Ring + Middle + Index (`S` + `D` + `F`) | `LCTL(LALT(KC_DEL))` | `Ctrl + Alt + Delete` |
+| **`PRINT_SCREEN`** | `KC_X` + `KC_C` | Bottom Ring + Middle (`X` + `C`) | `KC_PSCR` | Print Screen |
 
 ---
 

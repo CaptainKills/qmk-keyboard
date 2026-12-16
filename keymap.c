@@ -1,4 +1,3 @@
-#include "keycodes.h"
 #include QMK_KEYBOARD_H
 
 // Mod-Tap
@@ -15,6 +14,8 @@
 #define LAY_SPC LT(L_SYM, KC_SPACE)
 #define LAY_ESC LT(L_NAV, KC_ESC)
 #define LAY_ENT LT(L_FUN, KC_ENTER)
+
+#include "g/keymap_combo.h"
 
 enum layer_t {
     L_KBD, // Alpha Layer
@@ -40,19 +41,19 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                   LAY_SPC , LAY_ESC ,     CW_TOGG , LAY_ENT
     ),
 
-    //        ┌─────┬─────┬─────┬─────┬─────┐   ┌─────┬─────┬─────┬─────┬─────┐
-    //        │  1  │  2  │  3  │  4  │  5  │   │  6  │  7  │  8  │  9  │  0  │
-    //        ├─────┼─────┼─────┼─────┼─────┤   ├─────┼─────┼─────┼─────┼─────┤
-    //        │     │     │     │     │     │   │  󰧀  │  󰦿  │  󰧇  │  󰧂  │ 󰹿   │
-    //        ├─────┼─────┼─────┼─────┼─────┤   ├─────┼─────┼─────┼─────┼─────┤
-    //        │     │     │     │     │     │   │     │     │     │     │     │
-    //        └─────┴─────┴─────┼─────┼─────┤   ├─────┼─────┼─────┴─────┴─────┘
+    //        ┌─────┬─────┬─────┬─────┬─────┐   ┌─────┬─────┬─────┬─────┬────┐
+    //        │  1  │  2  │  3  │  4  │  5  │   │  6  │  7  │  8  │  9  │ 0  │
+    //        ├─────┼─────┼─────┼─────┼─────┤   ├─────┼─────┼─────┼─────┼────┤
+    //        │     │     │     │     │     │   │  󰧀  │  󰦿  │  󰧇  │  󰧂  │ 󰭜  │
+    //        ├─────┼─────┼─────┼─────┼─────┤   ├─────┼─────┼─────┼─────┼────┤
+    //        │     │     │     │     │     │   │  -  │  /  │  ,  │  .  │ 󰹿  │
+    //        └─────┴─────┴─────┼─────┼─────┤   ├─────┼─────┼─────┴─────┴────┘
     //                          │     │     │   │    │    │
     //                          └─────┴─────┘   └─────┴─────┘
     [L_NAV] = LAYOUT_split_3x5_2(
-          KC_1    , KC_2    , KC_3    , KC_4    , KC_5    ,     KC_6       , KC_7          , KC_8  , KC_9     , KC_0  ,
-          KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_NO   ,     KC_LEFT    , KC_DOWN       , KC_UP , KC_RIGHT , KC_DEL,
-          KC_NO   , KC_NO   , KC_NO   , KC_NO   , KC_NO   ,     KC_NO      , KC_NO         , KC_NO , KC_NO    , KC_NO ,
+          KC_1    , KC_2    , KC_3    , KC_4    , KC_5    ,     KC_6       , KC_7          , KC_8    , KC_9     , KC_0   ,
+          KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS ,     KC_LEFT    , KC_DOWN       , KC_UP   , KC_RIGHT , KC_BSPC,
+          KC_NO   , KC_NO   , KC_NO   , KC_NO   , KC_NO   ,     KC_MINS    , KC_SLSH       , KC_COMM , KC_DOT   , KC_DEL ,
                                         KC_NO   , KC_TRNS ,     LCTL(KC_B) , OSM(MOD_LGUI)
     ),
 
